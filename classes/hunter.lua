@@ -93,6 +93,25 @@ local function useFocusFire()
     );
 end
 
+local function useRapidFire()
+    SAO:CreateEffect(
+        "rapid_fire",
+        SAO.FOREVER,
+        3045, -- Rapid Fire
+        "aura",
+        {
+            overlay = {
+                texture = "genericarc_02",
+                position = "Bottom (CCW)",
+                scale = 0.8,
+                color = SAO.Constants.OverlayGenericColors.Haste,
+                pulse = false,
+                text = false,
+            },
+        }
+    );
+end
+
 local function useRapidKilling()
     SAO:CreateEffect(
         "rapid_killing",
@@ -304,6 +323,7 @@ local function registerClass(self)
     useFocusFire();
 
     -- Marksmanship
+    useRapidFire();
     useRapidKilling();
     useImprovedSteadyShot(); -- Improved Steady Shot, formerly Master Marksman
     useMasterMarksman(); -- Master Marksman, from Cataclysm

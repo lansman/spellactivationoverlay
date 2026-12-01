@@ -187,6 +187,9 @@ SAO.defaults = {
                 [1495] = { -- Mongoose Bite (Forever, Era, TBC)
                     [0] = true, -- Mongoose Bite
                 },
+                [3045] = { -- Rapid Fire (Forever)
+                    [0] = true,
+                },
                 [34026] = { -- Kill Command (TBC)
                     [0] = true, -- Kill Command
                 },
