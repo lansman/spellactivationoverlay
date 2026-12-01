@@ -628,4 +628,44 @@ if not iamNecrosis then
             openOptions();
         end
     end
+
+    if SAO.IsForever() and Minimap then
+        local button = CreateFrame("Button", "SpellActivationOverlayMinimapButton", Minimap);
+        button:SetSize(32, 32);
+        button:SetFrameLevel(Minimap:GetFrameLevel() + 8);
+        button:RegisterForClicks("LeftButtonUp");
+
+        local icon = button:CreateTexture(nil, "ARTWORK");
+        icon:SetSize(20, 20);
+        icon:SetPoint("CENTER");
+        SetPortraitToTexture(icon, GetAddOnMetadata(AddonName, "IconTexture"));
+
+        local border = button:CreateTexture(nil, "OVERLAY");
+        border:SetSize(54, 54);
+        border:SetPoint("TOPLEFT");
+        border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder");
+        button:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight", "ADD");
+
+        local function placeButton()
+            if button:GetParent() ~= Minimap then return end
+            local angle = math.rad(210);
+            button:ClearAllPoints();
+            button:SetPoint("CENTER", Minimap, "CENTER", Minimap:GetWidth() / 2 * math.cos(angle),
+                Minimap:GetHeight() / 2 * math.sin(angle));
+        end
+        placeButton();
+        Minimap:HookScript("OnSizeChanged", placeButton);
+
+        button:SetScript("OnClick", function()
+            GameTooltip:Hide();
+            SlashCmdList.SAO();
+        end);
+        button:SetScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_LEFT");
+            GameTooltip:SetText("SpellActivationOverlay");
+            GameTooltip:AddLine(GetLocale() == "ruRU" and "Щелчок — настройки" or "Click for settings", 0.8, 0.8, 0.8);
+            GameTooltip:Show();
+        end);
+        button:SetScript("OnLeave", GameTooltip_Hide);
+    end
 end
