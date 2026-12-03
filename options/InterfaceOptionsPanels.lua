@@ -638,7 +638,11 @@ if not iamNecrosis then
         local icon = button:CreateTexture(nil, "ARTWORK");
         icon:SetSize(20, 20);
         icon:SetPoint("CENTER");
-        SetPortraitToTexture(icon, GetAddOnMetadata(AddonName, "IconTexture"));
+        icon:SetTexture(GetAddOnMetadata(AddonName, "IconTexture"));
+        local mask = button:CreateMaskTexture(nil, "ARTWORK");
+        mask:SetTexture("Interface\\CHARACTERFRAME\\TempPortraitAlphaMask");
+        mask:SetAllPoints(icon);
+        icon:AddMaskTexture(mask);
 
         local border = button:CreateTexture(nil, "OVERLAY");
         border:SetSize(54, 54);
